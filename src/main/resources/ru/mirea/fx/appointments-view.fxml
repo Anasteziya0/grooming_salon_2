@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.mirea.fx.AppointmentsController" spacing="12" styleClass="content">
+  <HBox spacing="8" alignment="CENTER_LEFT">
+    <Label text="Записи на услуги салона" styleClass="section-title"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button fx:id="addAppointmentButton" text="Записать клиента" onAction="#addAppointment" styleClass="primary-button"/>
+    <Button fx:id="editAppointmentButton" text="Редактировать" onAction="#editAppointment"/>
+    <Button fx:id="deleteAppointmentButton" text="Архивировать" onAction="#deleteAppointment" styleClass="danger-button"/>
+    <Button fx:id="importCsvButton" text="Импорт CSV" onAction="#importCsv"/>
+    <Button text="Экспорт CSV" onAction="#exportCsv"/>
+  </HBox>
+  <TableView fx:id="appointmentsTable" VBox.vgrow="ALWAYS">
+    <columns>
+      <TableColumn fx:id="idColumn" text="№" prefWidth="55"/>
+      <TableColumn fx:id="startColumn" text="Начало" prefWidth="140"/>
+      <TableColumn fx:id="endColumn" text="Окончание" prefWidth="100"/>
+      <TableColumn fx:id="clientColumn" text="Клиент" prefWidth="160"/>
+      <TableColumn fx:id="petColumn" text="Питомец" prefWidth="110"/>
+      <TableColumn fx:id="breedColumn" text="Порода" prefWidth="130"/>
+      <TableColumn fx:id="serviceColumn" text="Услуга" prefWidth="300"/>
+      <TableColumn fx:id="statusColumn" text="Статус" prefWidth="120"/>
+    </columns>
+    <placeholder>
+      <Label text="Записей нет"/>
+    </placeholder>
+  </TableView>
+</VBox>

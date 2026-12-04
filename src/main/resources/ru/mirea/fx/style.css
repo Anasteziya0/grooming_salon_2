@@ -1,0 +1,16 @@
+
+.root { -fx-font-family: "Arial"; -fx-font-size: 13px; -fx-background-color: #f4f6f8; }
+.header { -fx-padding: 22 28 18 28; -fx-background-color: #263f3a; }
+.title { -fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white; }
+.subtitle { -fx-text-fill: #d7e5df; -fx-font-size: 13px; }
+.content { -fx-padding: 18; }
+.button { -fx-padding: 8 13; -fx-background-radius: 6; -fx-cursor: hand; }
+.primary-button { -fx-background-color: #2e7564; -fx-text-fill: white; -fx-font-weight: bold; }
+.danger-button { -fx-background-color: #a94442; -fx-text-fill: white; }
+.text-field, .combo-box { -fx-background-radius: 5; -fx-padding: 8; }
+.table-view { -fx-background-radius: 7; -fx-border-radius: 7; -fx-border-color: #d8dfe3; }
+.table-view .column-header-background { -fx-background-color: #e7eeeb; }
+.table-view .column-header .label { -fx-font-weight: bold; -fx-text-fill: #263f3a; }
+.muted { -fx-text-fill: #66736f; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; }
+.dialog-pane { -fx-padding: 10; }

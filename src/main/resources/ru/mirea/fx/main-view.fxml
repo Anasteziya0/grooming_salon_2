@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.mirea.fx.MainController" styleClass="root">
+  <top>
+    <VBox spacing="5" styleClass="header">
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Груминг-салон" styleClass="title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Аналитика" onAction="#showAnalytics"/>
+      </HBox>
+    </VBox>
+  </top>
+  <center>
+    <TabPane tabClosingPolicy="UNAVAILABLE">
+      <Tab text="Услуги">
+        <VBox spacing="12" styleClass="content">
+          <HBox spacing="8" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Поиск по названию и описанию" HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="maxPriceField" promptText="Цена до" prefWidth="100"/>
+            <ComboBox fx:id="durationFilter" prefWidth="160"/>
+            <Button text="Сбросить" onAction="#resetFilters"/>
+          </HBox>
+          <HBox spacing="8">
+            <Button fx:id="addServiceButton" text="Добавить услугу" onAction="#addService" styleClass="primary-button"/>
+            <Button fx:id="editServiceButton" text="Редактировать" onAction="#editService"/>
+            <Button fx:id="deleteServiceButton" text="Удалить" onAction="#deleteService" styleClass="danger-button"/>
+            <Button text="Обновить" onAction="#refresh"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Статистика" onAction="#showStatistics"/>
+            <Button text="Экспорт CSV" onAction="#exportCsv" styleClass="primary-button"/>
+          </HBox>
+          <TableView fx:id="servicesTable" VBox.vgrow="ALWAYS">
+            <columns>
+              <TableColumn fx:id="titleColumn" text="Название услуги" prefWidth="260"/>
+              <TableColumn fx:id="durationColumn" text="Длительность, мин" prefWidth="145"/>
+              <TableColumn fx:id="priceColumn" text="Цена, ₽" prefWidth="120"/>
+              <TableColumn fx:id="descriptionColumn" text="Описание" prefWidth="500"/>
+            </columns>
+            <placeholder>
+              <Label text="Услуг нет"/>
+            </placeholder>
+          </TableView>
+          <Label fx:id="servicesCountLabel" text="Услуг: 0" styleClass="muted"/>
+        </VBox>
+      </Tab>
+      <Tab text="Записи клиентов">
+        <fx:include fx:id="appointmentsView" source="appointments-view.fxml"/>
+      </Tab>
+    </TabPane>
+  </center>
+</BorderPane>
