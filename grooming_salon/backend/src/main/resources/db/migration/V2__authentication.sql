@@ -1,0 +1,4 @@
+CREATE TABLE user_account (id UUID PRIMARY KEY, email VARCHAR(254) NOT NULL UNIQUE, full_name VARCHAR(120) NOT NULL, password_hash VARCHAR(100) NOT NULL, role VARCHAR(20) NOT NULL CHECK (role IN ('VIEWER','EDITOR','ADMIN')), active BOOLEAN NOT NULL DEFAULT TRUE, must_change_password BOOLEAN NOT NULL DEFAULT FALSE, failed_login_attempts INTEGER NOT NULL DEFAULT 0, locked_until TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE TABLE refresh_session (id UUID PRIMARY KEY, user_id UUID NOT NULL REFERENCES user_account(id) ON DELETE CASCADE, token_hash VARCHAR(64) NOT NULL UNIQUE, expires_at TIMESTAMPTZ NOT NULL, revoked_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+CREATE INDEX idx_refresh_user ON refresh_session(user_id);
+CREATE INDEX idx_refresh_expiry ON refresh_session(expires_at);
